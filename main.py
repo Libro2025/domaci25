@@ -5,7 +5,11 @@ root = tk.Tk()
 root.geometry('1024x720')
 root.title("My window")
 
-root.configure(bg="#fff")
+light_bg = "#fff"
+dark_bg = "#000"
+background_color = light_bg
+
+root.configure(bg=background_color)
 
 tk.Label(root,
          text="What's going on :)",
@@ -14,7 +18,7 @@ tk.Label(root,
          bg="#fff"
  ).pack()
 
-# Button
+# Sign in Button
 def on_click():
     email = email_entry.get()
     password = password_entry.get()
@@ -22,6 +26,7 @@ def on_click():
 
     if re.match(pattern, email) is None:
         print('Enter valid email!')
+        return
 
     if email == 'admin@admin.com' and password == '123456':
         tk.Label(text="It's good for ya to be here :)", font=("Arial", 16), fg="#000", bg="#fff").pack(pady=10)
@@ -31,9 +36,28 @@ def on_click():
 tk.Button(root,
           text="Sign in",
           font=("Arial", 16),
-          bg="blue",
+          bg="#394047",
           fg="#fff",
           command=on_click
+).pack(pady=15)
+
+# Dark Mode Button
+def dark_mode_bg():
+    global background_color
+
+    if background_color == light_bg:
+        background_color = dark_bg
+    else:
+        background_color = light_bg
+
+    root.configure(bg=background_color)
+
+tk.Button(root,
+          text="Dark Mode",
+          font=("Arial", 16),
+          bg="#1C1E1F",
+          fg="#fff",
+          command=dark_mode_bg
 ).pack(pady=15)
 
 
@@ -42,10 +66,16 @@ tk.Button(root,
 #text_entry = tk.Entry(root, width=50)
 #text_entry.pack()
 
-password_entry = tk.Entry(root, width=50)
-password_entry.pack(pady="10")
+email_label = tk.Label(root, text="Email:")
+email_label.pack()
 
 email_entry = tk.Entry(root, width=50)
-email_entry.pack()
+email_entry.pack(pady=(0, 10))
+
+password_label = tk.Label(root, text="Password:")
+password_label.pack()
+
+password_entry = tk.Entry(root, width=50, show="*")
+password_entry.pack(pady=(0, 10))
 
 root.mainloop()
